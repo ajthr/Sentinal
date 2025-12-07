@@ -1,14 +1,9 @@
-import json
-from langchain_google_genai import ChatGoogleGenerativeAI
 from src.core.config import settings, prompts
 from src.core.models import ResearchState
 import os
+from src.core.llm import get_llm
 
-llm = ChatGoogleGenerativeAI(
-    model=settings.llm['model'],
-    google_api_key=os.getenv("GOOGLE_API_KEY"),
-    temperature=0
-)
+llm = get_llm()
 
 def review_node(state: ResearchState):
     prompt = prompts['quality_assessment']['user'].format(
