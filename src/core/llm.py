@@ -36,6 +36,16 @@ class LLMFactory:
                 base_url=settings.ollama.get('base_url', 'http://localhost:11434'),
                 temperature=settings.llm.get('temperature', 0)
             )
+        elif provider == "huggingface":
+            from langchain_community.llms import HuggingFaceEndpoint
+            from langchain_community.chat_models import ChatHuggingFace
+            
+            llm = HuggingFaceEndpoint(
+                repo_id=settings.huggingface.get('repo_id', 'mistralai/Mistral-7B-Instruct-v0.2'),
+                huggingfacehub_api_token=settings.huggingface.get('api_key') or os.getenv("HUGGINGFACEHUB_API_TOKEN"),
+                temperature=settings.llm.get('temperature', 0.1)
+            )
+            return ChatHuggingFace(llm=llm)
         else:
             raise ValueError(f"Unsupported LLM provider: {provider}")
 

@@ -51,6 +51,25 @@ def test_get_llm_ollama(mock_settings, mocker):
     mock_cls.assert_called_once()
     assert llm == mock_cls.return_value
 
+    mock_cls.assert_called_once()
+    assert llm == mock_cls.return_value
+
+def test_get_llm_huggingface(mock_settings, mocker):
+    mock_settings.llm = {'provider': 'huggingface'}
+    mock_settings.huggingface = {'repo_id': 'meta-llama/Llama-2-7b-chat-hf', 'api_key': 'hf_test'}
+    mocker.patch("src.core.llm.settings", mock_settings)
+    
+    # Mock imports within the function
+    # Since imports are inside the method, we mock sys.modules or use patch behavior
+    mock_endpoint = mocker.patch("src.core.llm.HuggingFaceEndpoint")
+    mock_chat = mocker.patch("src.core.llm.ChatHuggingFace")
+    
+    llm = LLMFactory.get_llm()
+    
+    mock_endpoint.assert_called_once()
+    mock_chat.assert_called_once_with(llm=mock_endpoint.return_value)
+    assert llm == mock_chat.return_value
+
 def test_get_llm_invalid(mock_settings, mocker):
     mock_settings.llm = {'provider': 'invalid'}
     mocker.patch("src.core.llm.settings", mock_settings)
