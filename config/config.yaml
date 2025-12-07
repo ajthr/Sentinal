@@ -17,3 +17,8 @@ github:
 database:
   sqlite_path: "data/sentinal.db"
 api: {}
+
+openai: {}
+anthropic: {}
+ollama: {}
+huggingface: {}
