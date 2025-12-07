@@ -1,5 +1,7 @@
 # 📚 Sentinal - Autonomous Research Agent
 
+![Sentinal Logo](docs/assets/logo.jpg)
+
 Sentinal is an autonomous AI agent that monitors ArXiv for new AI research, generates technical blog posts using Gemini (RAG), and publishes them to a Hugo static site.
 
 ## 🚀 Setup
@@ -67,6 +69,15 @@ The system uses a state machine workflow:
 4. Generate blog post using RAG
 5. Quality review
 6. Publish to Hugo site
+
+### Workflow Overview
+![Workflow](docs/assets/diagram_workflow.png)
+
+### Continuous Loop
+![Loop](docs/assets/diagram_loop.png)
+
+### RAG Pipeline
+![RAG Pipeline](docs/assets/diagram_rag.png)
 
 ## 📁 Project Structure
 
