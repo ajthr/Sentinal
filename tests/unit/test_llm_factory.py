@@ -38,6 +38,19 @@ def test_get_llm_anthropic(mock_settings, mocker):
     mock_cls.assert_called_once()
     assert llm == mock_cls.return_value
 
+def test_get_llm_ollama(mock_settings, mocker):
+    mock_settings.llm = {'provider': 'ollama'}
+    mock_settings.ollama = {'model': 'llama3', 'base_url': 'http://localhost:11434'}
+    mocker.patch("src.core.llm.settings", mock_settings)
+    
+    # Mock ChatOllama
+    mock_cls = mocker.patch("src.core.llm.ChatOllama")
+    
+    llm = LLMFactory.get_llm()
+    
+    mock_cls.assert_called_once()
+    assert llm == mock_cls.return_value
+
 def test_get_llm_invalid(mock_settings, mocker):
     mock_settings.llm = {'provider': 'invalid'}
     mocker.patch("src.core.llm.settings", mock_settings)

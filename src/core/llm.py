@@ -4,6 +4,7 @@ from langchain_core.language_models import BaseChatModel
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_openai import ChatOpenAI
 from langchain_anthropic import ChatAnthropic
+from langchain_community.chat_models import ChatOllama
 from src.core.config import settings
 
 class LLMFactory:
@@ -27,6 +28,12 @@ class LLMFactory:
             return ChatAnthropic(
                 model_name=settings.anthropic.get('model', 'claude-3-opus-20240229'),
                 anthropic_api_key=settings.anthropic.get('api_key') or os.getenv("ANTHROPIC_API_KEY"),
+                temperature=settings.llm.get('temperature', 0)
+            )
+        elif provider == "ollama":
+            return ChatOllama(
+                model=settings.ollama.get('model', 'llama3'),
+                base_url=settings.ollama.get('base_url', 'http://localhost:11434'),
                 temperature=settings.llm.get('temperature', 0)
             )
         else:
