@@ -2,6 +2,7 @@ from typing import Optional
 import os
 from langchain_core.language_models import BaseChatModel
 from langchain_google_genai import ChatGoogleGenerativeAI
+from langchain_openai import ChatOpenAI
 from src.core.config import settings
 
 class LLMFactory:
@@ -13,6 +14,12 @@ class LLMFactory:
             return ChatGoogleGenerativeAI(
                 model=settings.llm['model'],
                 google_api_key=os.getenv("GOOGLE_API_KEY"),
+                temperature=settings.llm.get('temperature', 0)
+            )
+        elif provider == "openai":
+            return ChatOpenAI(
+                model=settings.openai.get('model', 'gpt-3.5-turbo'),
+                api_key=settings.openai.get('api_key') or os.getenv("OPENAI_API_KEY"),
                 temperature=settings.llm.get('temperature', 0)
             )
         else:

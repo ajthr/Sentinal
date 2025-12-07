@@ -12,6 +12,19 @@ def test_get_llm_default(mock_settings, mocker):
     llm = LLMFactory.get_llm()
     assert llm == mock_cls.return_value
 
+def test_get_llm_openai(mock_settings, mocker):
+    mock_settings.llm = {'provider': 'openai'}
+    mock_settings.openai = {'model': 'gpt-4', 'api_key': 'sk-test'}
+    mocker.patch("src.core.llm.settings", mock_settings)
+    
+    # Mock ChatOpenAI
+    mock_cls = mocker.patch("src.core.llm.ChatOpenAI")
+    
+    llm = LLMFactory.get_llm()
+    
+    mock_cls.assert_called_once()
+    assert llm == mock_cls.return_value
+
 def test_get_llm_invalid(mock_settings, mocker):
     mock_settings.llm = {'provider': 'invalid'}
     mocker.patch("src.core.llm.settings", mock_settings)
