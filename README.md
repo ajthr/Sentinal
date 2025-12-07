@@ -1,16 +1,49 @@
-# Sentinal - Autonomous Research Agent
+# 📚 Sentinal - Autonomous Research Agent
 
 Sentinal is an autonomous AI agent that monitors ArXiv for new AI research, generates technical blog posts using Gemini (RAG), and publishes them to a Hugo static site.
 
-## Features
+## 🚀 Setup
+
+1.  **Prerequisites**: Python 3.10+, PowerShell (Windows).
+2.  **Initialize**:
+    Run the setup script to create folders:
+    ```powershell
+    .\setup_sentinal.ps1
+    ```
+3.  **Install Dependencies**:
+    ```bash
+    pip install -r requirements.txt
+    ```
+4.  **Examples**:
+    - Sample blog posts: `examples/blog_posts/`
+    - Sample papers (PDFs): `examples/papers/`
+
+5.  **Configuration**:
+    - Rename `.env.example` to `.env`.
+    - Add your `GOOGLE_API_KEY` (Gemini).
+5.  **Hugo Theme**:
+    Download a theme (e.g., Ananke) into `blog/themes/`:
+    ```bash
+    git clone https://github.com/theNewDynamic/gohugo-theme-ananke.git blog/themes/ananke
+    ```
+
+## 🏃 Usage
+
+Start the agent:
+```bash
+python main.py
+```
+
+## 🎯 Features
 
 - **Automated Research Monitoring**: Tracks ArXiv for new papers in AI/ML
 - **RAG-Based Generation**: Uses retrieval-augmented generation for accurate, grounded content
 - **State Machine Workflow**: LangGraph-powered pipeline with quality gates
 - **Scheduled Execution**: APScheduler for automated daily runs
 - **Vector Database**: ChromaDB for semantic search and retrieval
+- **Chat Interface**: Interactive chat with grounded responses from research papers
 
-## Architecture
+## 🏗️ Architecture
 
 The system uses a state machine workflow:
 1. Download papers from ArXiv
@@ -20,29 +53,19 @@ The system uses a state machine workflow:
 5. Quality review
 6. Publish to Hugo site
 
-## Setup
+## 📁 Project Structure
 
-1. **Prerequisites**: Python 3.10+
-
-2. **Install Dependencies**:
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-3. **Configuration**:
-   - Copy `.env.example` to `.env`
-   - Add your `GOOGLE_API_KEY` (Gemini)
-
-4. **Initialize Database**:
-   ```bash
-   python -c "from src.core.database import init_database; init_database()"
-   ```
-
-## Usage
-
-Start the agent:
-```bash
-python main.py
 ```
-
-The API server will start on `http://localhost:8000`
+sentinal/
+├── src/
+│   ├── core/          # Core models, config, database
+│   ├── modules/       # Research, writing, publishing modules
+│   ├── rag/           # RAG components (chunking, embeddings, retrieval)
+│   ├── scheduler/     # Job scheduling
+│   ├── api/           # FastAPI routes
+│   └── utils/         # Utilities (logging, PDF extraction, quality check)
+├── config/            # Configuration files
+├── examples/          # Example outputs
+├── ui/                # Web interface
+└── main.py           # Application entry point
+```
