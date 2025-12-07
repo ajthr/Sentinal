@@ -3,6 +3,12 @@ import os
 import sys
 from pathlib import Path
 
+# Set dummy API key to prevent ImportErrors in CI/Test env
+os.environ["GOOGLE_API_KEY"] = "test_key_for_unit_tests"
+
+# Ensure logs directory exists for logger module
+os.makedirs("logs", exist_ok=True)
+
 # Add src to python path
 sys.path.append(str(Path(__file__).parent.parent))
 
