@@ -18,6 +18,21 @@ Sentinal is an autonomous AI agent that monitors ArXiv for new AI research, gene
     - Sample blog posts: `docs/showcase/blog_posts/`
     - Sample papers (PDFs): `docs/showcase/papers/`
 
+### ✅ Running Tests
+Ensure your environment is set up correctly:
+```bash
+# Install test dependencies
+pip install -r requirements-dev.txt
+
+# Run the full suite
+pytest
+
+# Check code coverage
+pytest --cov=src
+```
+See [tests/README.md](tests/README.md) for detailed test architecture.
+
+
 5.  **Configuration**:
     - Rename `.env.example` to `.env`.
     - Add your `GOOGLE_API_KEY` (Gemini).

@@ -261,6 +261,7 @@ async def summarize_paper(request: SummaryRequest):
 ## Testing
 
 ### Running Tests
+For detailed test architecture and setup, see [tests/README.md](../tests/README.md).
 
 ```bash
 # Run all tests
