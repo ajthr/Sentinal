@@ -1,0 +1,58 @@
+service:
+  name: "sentinal-agent"
+  timezone: "UTC"
+  log_level: "INFO"
+
+scheduler:
+  research_pipeline:
+    hour: 2
+    minute: 0
+  update_checker:
+    day_of_week: "sun"
+    hour: 3
+  cleanup:
+    day: 1
+    hour: 4
+
+arxiv:
+  max_results_per_run: 20
+  sort_by: "submittedDate"
+  categories: ["cs.AI", "cs.LG", "cs.CL"]
+
+rag:
+  embedding_model: "sentence-transformers/all-MiniLM-L6-v2"
+  chunk_size: 1000
+  chunk_overlap: 200
+  retrieval_top_k: 5
+  similarity_threshold: 0.5
+
+llm:
+  provider: "google" 
+  model: "gemini-2.5-flash-lite"
+  temperature: 0.7
+  max_tokens: 2000
+
+cost_control:
+  daily_budget_usd: 10.0
+  rate_limit_calls_per_minute: 60  # Gemini limits are often higher/free tier
+  cache_ttl_hours: 24
+
+quality:
+  minimum_score: 60
+  auto_publish_threshold: 75
+  plagiarism_threshold: 0.3
+
+github:
+  repo_url: "" # Set via ENV
+  branch: "main"
+  content_path: "content/posts"
+
+database:
+  sqlite_path: "./data/database/papers.db"
+  chromadb_path: "./data/chromadb"
+  cache_path: "./data/cache"
+
+api:
+  enabled: true
+  host: "0.0.0.0"
+  port: 8000

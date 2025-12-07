@@ -1,0 +1,7 @@
+baseURL = '/'
+languageCode = 'en-us'
+title = 'Sentinal AI Research Blog'
+theme = 'ananke'
+
+[params]
+  description = "Autonomous AI Research Updates"

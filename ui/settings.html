@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sentinal - Settings</title>
+    <!-- Premium Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --primary: #8b5cf6;
+            --primary-hover: #7c3aed;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --success: #10b981;
+        }
+
+        /* Glassmorphism & Reset */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            background-image:
+                radial-gradient(at 0% 0%, rgba(139, 92, 246, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(56, 189, 248, 0.15) 0px, transparent 50%);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+            padding: 2rem;
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 3rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            width: 48px;
+            height: 48px;
+            margin-right: 1rem;
+            filter: drop-shadow(0 0 10px rgba(139, 92, 246, 0.3));
+        }
+
+        h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2rem;
+            background: linear-gradient(to right, #e2e8f0, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Forms */
+        .settings-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h2 {
+            font-family: 'Outfit', sans-serif;
+            color: var(--text-main);
+            margin-bottom: 1.5rem;
+            font-size: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="password"],
+        select {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            background: rgba(15, 23, 42, 0.5);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: white;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: all 0.2s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.2);
+        }
+
+        /* Categories Tags */
+        .tags-input-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            padding: 0.5rem;
+            background: rgba(15, 23, 42, 0.5);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            min-height: 48px;
+        }
+
+        .tag {
+            background: rgba(139, 92, 246, 0.2);
+            color: #d8b4fe;
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.875rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .tag i {
+            cursor: pointer;
+            font-style: normal;
+        }
+
+        .tag-input {
+            background: transparent;
+            border: none;
+            color: white;
+            flex: 1;
+            min-width: 100px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .tag-input:focus {
+            outline: none;
+            box-shadow: none;
+        }
+
+        /* Buttons */
+        .actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 2rem;
+            position: sticky;
+            bottom: 2rem;
+        }
+
+        button.save-btn {
+            background: linear-gradient(135deg, var(--primary), var(--primary-hover));
+            color: white;
+            border: none;
+            padding: 1rem 2.5rem;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        button.save-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(124, 58, 237, 0.4);
+        }
+
+        button.save-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--bg-card);
+            border-left: 4px solid var(--success);
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <header>
+            <img src="/static/icon.png" alt="Sentinal Logo" class="logo"
+                onerror="this.src='https://placehold.co/48x48/8b5cf6/ffffff?text=S'">
+            <h1>Settings</h1>
+        </header>
+
+        <div id="loading" style="text-align: center; color: var(--text-muted);">
+            Loading configuration...
+        </div>
+
+        <form id="configForm" style="display: none;">
+
+            <!-- LLM Settings -->
+            <div class="settings-card">
+                <h2>🧠 Model Configuration</h2>
+                <div class="form-group">
+                    <label>Provider</label>
+                    <input type="text" id="llm_provider" disabled value="google"
+                        style="opacity: 0.7; cursor: not-allowed;">
+                </div>
+                <div class="form-group">
+                    <label>Model Name</label>
+                    <input type="text" id="llm_model">
+                </div>
+                <div class="form-group">
+                    <label>Temperature (Creativity)</label>
+                    <input type="number" id="llm_temperature" step="0.1" min="0" max="1">
+                </div>
+            </div>
+
+            <!-- ArXiv Settings -->
+            <div class="settings-card">
+                <h2>📚 Research Scope</h2>
+                <div class="form-group">
+                    <label>ArXiv Categories</label>
+                    <div class="tags-input-container" id="categoriesContainer">
+                        <input type="text" class="tag-input" placeholder="Add category (e.g. cs.CV) + Enter">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Max Results Per Run</label>
+                    <input type="number" id="arxiv_max_results">
+                </div>
+            </div>
+
+            <!-- Schedule Settings -->
+            <div class="settings-card">
+                <h2>⏰ Automation Schedule</h2>
+                <div class="form-group">
+                    <label>Research Hour (UTC)</label>
+                    <input type="number" id="scheduler_hour" min="0" max="23">
+                </div>
+            </div>
+
+            <div class="actions">
+                <button type="submit" class="save-btn">Save Changes</button>
+            </div>
+        </form>
+    </div>
+
+    <div id="toast" class="toast">
+        <span style="color: var(--success); font-size: 1.25rem;">✔</span>
+        <span>Configuration saved successfully!</span>
+    </div>
+
+    <script>
+        let currentConfig = {};
+        let categories = [];
+
+        // Fetch Config on Load
+        async function loadConfig() {
+            try {
+                const res = await fetch('/api/v1/config');
+                if (!res.ok) throw new Error('Failed to load');
+                currentConfig = await res.json();
+
+                populateForm(currentConfig);
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('configForm').style.display = 'block';
+            } catch (e) {
+                document.getElementById('loading').innerText = 'Error loading configuration. Ensure backend is running.';
+            }
+        }
+
+        function populateForm(config) {
+            // LLM
+            document.getElementById('llm_model').value = config.llm?.model || '';
+            document.getElementById('llm_temperature').value = config.llm?.temperature || 0.7;
+
+            // Arxiv
+            document.getElementById('arxiv_max_results').value = config.arxiv?.max_results_per_run || 10;
+            categories = config.arxiv?.categories || [];
+            renderTags();
+
+            // Scheduler
+            document.getElementById('scheduler_hour').value = config.scheduler?.research_pipeline?.hour || 2;
+        }
+
+        // Tag Handling
+        const tagInput = document.querySelector('.tag-input');
+        const tagsContainer = document.getElementById('categoriesContainer');
+
+        function renderTags() {
+            // Clear existing tags but keep input
+            const existingTags = tagsContainer.querySelectorAll('.tag');
+            existingTags.forEach(t => t.remove());
+
+            categories.slice().reverse().forEach(cat => {
+                const tag = document.createElement('div');
+                tag.className = 'tag';
+                tag.innerHTML = `${cat} <i onclick="removeTag('${cat}')">×</i>`;
+                tagsContainer.prepend(tag);
+            });
+        }
+
+        tagInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                const val = tagInput.value.trim();
+                if (val && !categories.includes(val)) {
+                    categories.push(val);
+                    tagInput.value = '';
+                    renderTags();
+                }
+            }
+        });
+
+        window.removeTag = (cat) => {
+            categories = categories.filter(c => c !== cat);
+            renderTags();
+        }
+
+        // Save Handling
+        document.getElementById('configForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            // Construct new config object based on currentConfig structure
+            const newConfig = JSON.parse(JSON.stringify(currentConfig)); // Deep copy
+
+            newConfig.llm.model = document.getElementById('llm_model').value;
+            newConfig.llm.temperature = parseFloat(document.getElementById('llm_temperature').value);
+
+            newConfig.arxiv.max_results_per_run = parseInt(document.getElementById('arxiv_max_results').value);
+            newConfig.arxiv.categories = categories;
+
+            if (newConfig.scheduler?.research_pipeline) {
+                newConfig.scheduler.research_pipeline.hour = parseInt(document.getElementById('scheduler_hour').value);
+            }
+
+            try {
+                const res = await fetch('/api/v1/config', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(newConfig)
+                });
+
+                if (res.ok) {
+                    showToast();
+                } else {
+                    alert('Error saving configuration');
+                }
+            } catch (e) {
+                console.error(e);
+                alert('Network error while saving');
+            }
+        });
+
+        function showToast() {
+            const toast = document.getElementById('toast');
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        loadConfig();
+    </script>
+
+</body>
+
+</html>

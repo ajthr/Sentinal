@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  sentinal:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: sentinal-agent
+    volumes:
+      - ../data:/app/data
+      - ../logs:/app/logs
+      - ../blog:/app/blog
+      - ../config:/app/config
+    env_file:
+      - ../.env
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
