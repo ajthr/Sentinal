@@ -25,6 +25,19 @@ def test_get_llm_openai(mock_settings, mocker):
     mock_cls.assert_called_once()
     assert llm == mock_cls.return_value
 
+def test_get_llm_anthropic(mock_settings, mocker):
+    mock_settings.llm = {'provider': 'anthropic'}
+    mock_settings.anthropic = {'model': 'claude-3', 'api_key': 'sk-ant-test'}
+    mocker.patch("src.core.llm.settings", mock_settings)
+    
+    # Mock ChatAnthropic
+    mock_cls = mocker.patch("src.core.llm.ChatAnthropic")
+    
+    llm = LLMFactory.get_llm()
+    
+    mock_cls.assert_called_once()
+    assert llm == mock_cls.return_value
+
 def test_get_llm_invalid(mock_settings, mocker):
     mock_settings.llm = {'provider': 'invalid'}
     mocker.patch("src.core.llm.settings", mock_settings)

@@ -3,6 +3,7 @@ import os
 from langchain_core.language_models import BaseChatModel
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_openai import ChatOpenAI
+from langchain_anthropic import ChatAnthropic
 from src.core.config import settings
 
 class LLMFactory:
@@ -20,6 +21,12 @@ class LLMFactory:
             return ChatOpenAI(
                 model=settings.openai.get('model', 'gpt-3.5-turbo'),
                 api_key=settings.openai.get('api_key') or os.getenv("OPENAI_API_KEY"),
+                temperature=settings.llm.get('temperature', 0)
+            )
+        elif provider == "anthropic":
+            return ChatAnthropic(
+                model_name=settings.anthropic.get('model', 'claude-3-opus-20240229'),
+                anthropic_api_key=settings.anthropic.get('api_key') or os.getenv("ANTHROPIC_API_KEY"),
                 temperature=settings.llm.get('temperature', 0)
             )
         else:
