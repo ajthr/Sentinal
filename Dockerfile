@@ -27,10 +27,14 @@ COPY . .
 # Ownership
 RUN chown -R sentinal:sentinal /app
 
+# Copy scripts and make executable
+COPY scripts/ /app/scripts/
+RUN chmod +x /app/scripts/*.sh
+
 USER sentinal
 
 # Expose API port
 EXPOSE 8000
 
-# Entrypoint handled by scripts or strict command
+ENTRYPOINT ["/app/scripts/entrypoint.sh"]
 CMD ["python", "main.py"]
