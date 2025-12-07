@@ -14,9 +14,9 @@ Sentinal is an autonomous AI agent that monitors ArXiv for new AI research, gene
     ```bash
     pip install -r requirements.txt
     ```
-4.  **Examples**:
-    - Sample blog posts: `examples/blog_posts/`
-    - Sample papers (PDFs): `examples/papers/`
+4.  **Showcase**:
+    - Sample blog posts: `docs/showcase/blog_posts/`
+    - Sample papers (PDFs): `docs/showcase/papers/`
 
 5.  **Configuration**:
     - Rename `.env.example` to `.env`.
