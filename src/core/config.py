@@ -14,6 +14,10 @@ class Settings(BaseModel):
     arxiv: dict
     rag: dict
     llm: dict
+    openai: dict
+    anthropic: dict
+    ollama: dict
+    huggingface: dict
     cost_control: dict
     quality: dict
     github: dict
