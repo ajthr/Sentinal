@@ -10,4 +10,25 @@ env/
 
 # Data & Logs
 logs/
-data/
+data/database/*.db
+data/chromadb/
+data/cache/
+data/downloads/*.pdf
+
+# Project Sensitive
+config/keywords.yaml
+config/prompts.yaml
+
+# Generated Content (keep structure but ignore content)
+blog/public/
+blog/resources/
+blog/content/posts/*.md
+!blog/content/posts/.gitkeep
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+Thumbs.db
+Desktop.ini
