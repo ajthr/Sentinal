@@ -32,3 +32,8 @@ blog/content/posts/*.md
 # OS
 Thumbs.db
 Desktop.ini
+
+# Testing
+.coverage
+htmlcov/
+.pytest_cache/
