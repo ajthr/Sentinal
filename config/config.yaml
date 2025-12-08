@@ -11,10 +11,12 @@ rag:
   embedding_model: "all-MiniLM-L6-v2"
 llm:
   model: "gemini-pro"
+  temperature: 0.7
 cost_control: {}
 quality: {}
 github:
   repo_url: ""
+  content_path: "content/posts"
 database:
   sqlite_path: "data/sentinal.db"
   chromadb_path: "data/chromadb"
