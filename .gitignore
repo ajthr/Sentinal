@@ -10,10 +10,7 @@ env/
 
 # Data & Logs
 logs/
-data/database/*.db
-data/chromadb/
-data/cache/
-data/downloads/*.pdf
+data/
 
 # Project Sensitive
 config/keywords.yaml
