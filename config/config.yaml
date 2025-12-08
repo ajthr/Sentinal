@@ -2,6 +2,7 @@ service:
   name: "Sentinal"
 scheduler:
   enabled: false
+  interval_minutes: 60
 arxiv:
   max_results_per_run: 5
 rag:
