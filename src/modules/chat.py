@@ -30,8 +30,8 @@ async def chat_with_bot(message: str, history: list = None) -> str:
     # 2. Format Prompt
     prompt_tpl = prompts['chat_rag']['user']
     formatted_prompt = prompt_tpl.format(
-        user_query=message,
-        retrieved_context=context if context else "No relevant context found."
+        question=message,
+        context=context if context else "No relevant context found."
     )
     
     # 3. Construct Message Chain
