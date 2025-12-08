@@ -11,7 +11,7 @@ def create_scheduler():
     # Daily Research
     scheduler.add_job(
         jobs.run_research_pipeline,
-        CronTrigger(hour=23, minute=6),
+        CronTrigger(hour=10, minute=15),
         id="daily_research"
     )
     
