@@ -8,7 +8,7 @@ log = logger.get_logger(__name__)
 
 # Initialize Gemini
 llm = ChatGoogleGenerativeAI(
-    model=settings.llm['model'],
+    model=settings.llm.get('chat_model', settings.llm['model']),
     google_api_key=os.getenv("GOOGLE_API_KEY"),
     temperature=0.3 # Lower temperature for more grounded answers
 )

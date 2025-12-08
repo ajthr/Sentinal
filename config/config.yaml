@@ -11,6 +11,7 @@ rag:
   embedding_model: "all-MiniLM-L6-v2"
 llm:
   model: "gemini-pro"
+  chat_model: "gemini-pro"
   temperature: 0.7
 cost_control: {}
 quality: {}
