@@ -17,6 +17,7 @@ github:
   repo_url: ""
 database:
   sqlite_path: "data/sentinal.db"
+  chromadb_path: "data/chromadb"
 api: {}
 
 openai: {}

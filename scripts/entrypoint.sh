@@ -1,8 +1,10 @@
 #!/bin/bash
 set -e
 
-# Ensure logging directory exists
+# Ensure directories exist
 mkdir -p logs
+mkdir -p data/chromadb
+mkdir -p blog/content/posts
 
 # Validating critical environment variables
 if [ -z "$GOOGLE_API_KEY" ] && [ -z "$OPENAI_API_KEY" ]; then
