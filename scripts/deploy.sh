@@ -4,7 +4,7 @@ set -e
 echo "Deploying Sentinal..."
 
 # Pull latest changes
-git pull origin develop
+git pull origin main
 
 # Rebuild containers
 docker-compose build

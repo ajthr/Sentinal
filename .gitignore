@@ -37,3 +37,6 @@ Desktop.ini
 .coverage
 htmlcov/
 .pytest_cache/
+
+# Ignore independent blog repo
+blog/
